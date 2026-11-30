@@ -5,7 +5,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { FeesComparison } from "@/components/FeesComparison";
 import { PricingTable } from "@/components/PricingTable";
-import { ELIGIBILITY_NOTICE, FEES, PLUS_EXTRAS, SITE, pageBySlug } from "@/lib/site";
+import { ELIGIBILITY_NOTICE, FEES, PLUS_EXTRAS, SITE, money, pageBySlug } from "@/lib/site";
 
 /**
  * Every price on the site, on one page.
@@ -35,7 +35,7 @@ const ORDER = [
 ];
 
 const TITLE = "Fees | Tweed Heads Podiatry Home Visits";
-const DESCRIPTION = `Every price in one place. Home visits from $${FEES.followUp.price} ${PLUS_EXTRAS}, nail surgery $${FEES.nailSurgery.price}, custom orthotics $${FEES.orthotics.price}. What Medicare, DVA, NDIS, your health fund and Support at Home each pay.`;
+const DESCRIPTION = `Every price in one place. Home visits $${money(FEES.followUp.price)} ${PLUS_EXTRAS}, nail surgery $${FEES.nailSurgery.price}, custom orthotics $${FEES.orthotics.price}. What Medicare, DVA, NDIS, your health fund and Support at Home each pay.`;
 
 export const metadata: Metadata = {
   title: TITLE,
