@@ -79,8 +79,8 @@ export default function AreasPage() {
                 </h2>
                 <p className="mt-2 leading-relaxed text-slate-700">
                   Ring and ask. The run changes as the book fills, and a street just
-                  outside the line is usually still doable on the right day. Travel is
-                  charged on every visit, and we quote it before you book.
+                  outside the line is usually still doable on the right day. Anything well
+                  beyond the area carries a travel charge, quoted before you book.
                 </p>
                 <div className="mt-4 flex flex-wrap gap-3">
                   <a
