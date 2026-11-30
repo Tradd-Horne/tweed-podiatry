@@ -6,7 +6,7 @@ import { Footer } from "@/components/Footer";
 import { BreadcrumbSchema } from "@/components/Schema";
 import { SuburbDrive } from "@/components/SuburbDrive";
 import { SuburbPhoto } from "@/components/SuburbPhoto";
-import { FEES, PROBLEM_PAGES, SITE, SUBURBS } from "@/lib/site";
+import { FEES, PLUS_EXTRAS, PROBLEM_PAGES, SITE, SUBURBS } from "@/lib/site";
 
 export function generateStaticParams() {
   return SUBURBS.map((s) => ({ suburb: s.slug }));
@@ -104,8 +104,8 @@ export default function SuburbPage({
             </h2>
             <p className="mt-3 leading-relaxed text-slate-700">
               ${FEES.initial.price} for a first visit to {suburb.name} and $
-              {FEES.followUp.price} after that, with no call-out charge on top —{" "}
-              {suburb.name} is inside the area we cover. A Home Care Package, a DVA
+              {FEES.followUp.price} after that, {PLUS_EXTRAS}. {suburb.name} is
+              inside the area we cover. A Home Care Package, a DVA
               card, an NDIS plan or private health extras all change what you
               actually pay.{" "}
               <Link

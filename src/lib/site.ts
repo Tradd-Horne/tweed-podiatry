@@ -71,6 +71,9 @@ export const FEES = {
   orthotics: { label: "Custom orthotics (pair)", price: 560 },
 } as const;
 
+/** Tradd, 30 Nov 2026 (tweedbot tg 105): consult fees are quoted "plus reports and travel". */
+export const PLUS_EXTRAS = "plus reports and travel";
+
 /** Medicare, from 1 July 2026. MBS item 10962: schedule fee $74.55, benefit 85%. */
 export const MEDICARE = {
   item: "10962",
@@ -112,26 +115,26 @@ export const FEE_COMPARISON = {
   rows: [
     {
       service: FEES.initial.label,
-      privately: { v: `$${FEES.initial.price}` },
+      privately: { v: `$${FEES.initial.price} ${PLUS_EXTRAS}` },
       medicare: {
-        v: `$${(FEES.initial.price - MEDICARE.rebate).toFixed(2)}`,
+        v: `$${(FEES.initial.price - MEDICARE.rebate).toFixed(2)} ${PLUS_EXTRAS}`,
         working: `$${FEES.initial.price} − $${MEDICARE.rebate.toFixed(2)}`,
       },
       dva: { v: "$0", working: `DVA pays $${106.65}` },
       ndis: { v: "$0", working: `plan pays $${NDIS.threeQuarterHour.toFixed(2)}` },
-      health: { v: "Less your rebate", working: `$${FEES.initial.price} − your rebate` },
+      health: { v: "Less your rebate", working: `$${FEES.initial.price} − your rebate, ${PLUS_EXTRAS}` },
       hcp: { v: "$0", working: "funded in full" },
     },
     {
       service: FEES.followUp.label,
-      privately: { v: `$${FEES.followUp.price}` },
+      privately: { v: `$${FEES.followUp.price} ${PLUS_EXTRAS}` },
       medicare: {
-        v: `$${(FEES.followUp.price - MEDICARE.rebate).toFixed(2)}`,
+        v: `$${(FEES.followUp.price - MEDICARE.rebate).toFixed(2)} ${PLUS_EXTRAS}`,
         working: `$${FEES.followUp.price} − $${MEDICARE.rebate.toFixed(2)}`,
       },
       dva: { v: "$0", working: `DVA pays $${94.6.toFixed(2)}` },
       ndis: { v: "$0", working: `plan pays $${NDIS.halfHour.toFixed(2)}` },
-      health: { v: "Less your rebate", working: `$${FEES.followUp.price} − your rebate` },
+      health: { v: "Less your rebate", working: `$${FEES.followUp.price} − your rebate, ${PLUS_EXTRAS}` },
       hcp: { v: "$0", working: "funded in full" },
     },
     {
@@ -293,13 +296,13 @@ export const SERVICE_PAGES: PageDef[] = [
       },
       {
         heading: "What it costs",
-        body: "A standard home visit is a single fee with no separate call-out charge. If you hold a Home Care Package, DVA card or NDIS plan, the visit is often funded — see the funding pages for how each one works.",
+        body: `A home visit is $${FEES.initial.price} for the first visit and $${FEES.followUp.price} after that, ${PLUS_EXTRAS}. If you hold a Home Care Package, DVA card or NDIS plan, the visit is often funded — see the funding pages for how each one works.`,
       },
     ],
     faqs: [
       {
         q: "Is a mobile visit more expensive than a clinic?",
-        a: "It is usually a little more, because the travel is real. There is no separate call-out fee on top — one price covers the visit.",
+        a: `It is usually a little more, because the travel is real. A visit is $${FEES.initial.price} for the first and $${FEES.followUp.price} after that, ${PLUS_EXTRAS}.`,
       },
       {
         q: "Can you see several residents at one village?",
@@ -587,9 +590,9 @@ export const FUNDING_PAGES: PageDef[] = [
         `Medicare item ${MEDICARE.item} has a schedule fee of $${MEDICARE.scheduleFee} and pays a benefit of $${MEDICARE.rebate.toFixed(2)}. You pay us the full fee, and Medicare pays the benefit back to you: $${FEES.initial.price} − $${MEDICARE.rebate.toFixed(2)} = $${(FEES.initial.price - MEDICARE.rebate).toFixed(2)} out of pocket on a first visit.`,
       funderLabel: "Medicare pays",
       rows: [
-        { service: FEES.initial.label, item: MEDICARE.item, fee: `$${FEES.initial.price}`, funder: `$${MEDICARE.rebate.toFixed(2)}`, youPay: `$${(FEES.initial.price - MEDICARE.rebate).toFixed(2)}`, youPayWorking: `$${FEES.initial.price} − $${MEDICARE.rebate.toFixed(2)}` },
-        { service: FEES.followUp.label, item: MEDICARE.item, fee: `$${FEES.followUp.price}`, funder: `$${MEDICARE.rebate.toFixed(2)}`, youPay: `$${(FEES.followUp.price - MEDICARE.rebate).toFixed(2)}`, youPayWorking: `$${FEES.followUp.price} − $${MEDICARE.rebate.toFixed(2)}` },
-        { service: "Sixth and later visits in the same calendar year", item: "—", fee: `$${FEES.followUp.price}`, funder: "$0", youPay: `$${FEES.followUp.price}` },
+        { service: FEES.initial.label, item: MEDICARE.item, fee: `$${FEES.initial.price} ${PLUS_EXTRAS}`, funder: `$${MEDICARE.rebate.toFixed(2)}`, youPay: `$${(FEES.initial.price - MEDICARE.rebate).toFixed(2)} ${PLUS_EXTRAS}`, youPayWorking: `$${FEES.initial.price} − $${MEDICARE.rebate.toFixed(2)}` },
+        { service: FEES.followUp.label, item: MEDICARE.item, fee: `$${FEES.followUp.price} ${PLUS_EXTRAS}`, funder: `$${MEDICARE.rebate.toFixed(2)}`, youPay: `$${(FEES.followUp.price - MEDICARE.rebate).toFixed(2)} ${PLUS_EXTRAS}`, youPayWorking: `$${FEES.followUp.price} − $${MEDICARE.rebate.toFixed(2)}` },
+        { service: "Sixth and later visits in the same calendar year", item: "—", fee: `$${FEES.followUp.price} ${PLUS_EXTRAS}`, funder: "$0", youPay: `$${FEES.followUp.price} ${PLUS_EXTRAS}` },
       ],
       notes: [
         "Five rebated services per calendar year, shared across every allied health provider on your plan — not five each.",
@@ -656,8 +659,8 @@ export const FUNDING_PAGES: PageDef[] = [
         "These are our fees. What your fund pays depends on your policy, so ring them with the item number and ask.",
       funderLabel: "Your fund pays",
       rows: [
-        { service: FEES.initial.label, item: "023 or 024", fee: `$${FEES.initial.price}`, funder: "Ask your fund", youPay: `$${FEES.initial.price} less your rebate` },
-        { service: FEES.followUp.label, item: "033 or 034", fee: `$${FEES.followUp.price}`, funder: "Ask your fund", youPay: `$${FEES.followUp.price} less your rebate` },
+        { service: FEES.initial.label, item: "023 or 024", fee: `$${FEES.initial.price} ${PLUS_EXTRAS}`, funder: "Ask your fund", youPay: `$${FEES.initial.price} less your rebate, ${PLUS_EXTRAS}` },
+        { service: FEES.followUp.label, item: "033 or 034", fee: `$${FEES.followUp.price} ${PLUS_EXTRAS}`, funder: "Ask your fund", youPay: `$${FEES.followUp.price} less your rebate, ${PLUS_EXTRAS}` },
         { service: FEES.nailSurgery.label, item: "546 / 547", fee: `$${FEES.nailSurgery.price}`, funder: "Ask your fund", youPay: `$${FEES.nailSurgery.price} less your rebate` },
         { service: "Custom orthotics, pair", item: "221", fee: `$${FEES.orthotics.price}`, funder: "Ask your fund", youPay: `$${FEES.orthotics.price} less your rebate` },
         { service: "Travel outside the standard area, per 15 minutes", item: "550", fee: "Quoted before you book", funder: "Not all funds pay this", youPay: "The balance" },
@@ -694,8 +697,8 @@ export const FUNDING_PAGES: PageDef[] = [
         body: "The same treatment, with a shorter check rather than the full assessment — unless something has changed, in which case we do the assessment again. Most people on routine nail and skin care come back every six to eight weeks. We will tell you what suits your feet rather than sell you a schedule.",
       },
       {
-        heading: "Travel outside the standard area",
-        body: "Tweed Heads, Banora Point, Terranora, Kingscliff, Cabarita Beach, Pottsville, Murwillumbah and Coolangatta carry no travel charge. Past those, there is a per-kilometre charge based on the distance beyond the area. Send your address through the form and we will quote it before you commit to anything.",
+        heading: "Reports and travel",
+        body: "Reports and travel are charged on top of the visit fee. Send your address through the form and we will quote the travel before you commit to anything.",
       },
       {
         heading: "Paying",
@@ -723,10 +726,10 @@ export const FUNDING_PAGES: PageDef[] = [
     pricing: {
       heading: "Price list",
       intro:
-        "Every price here is the whole price. There is no booking fee, no call-out fee inside the standard area, and no charge for the equipment we bring.",
+        `Home visits are ${PLUS_EXTRAS}. There is no booking fee and no charge for the equipment we bring.`,
       rows: [
-        { service: FEES.initial.label, fee: `$${FEES.initial.price}`, youPay: `$${FEES.initial.price}` },
-        { service: FEES.followUp.label, fee: `$${FEES.followUp.price}`, youPay: `$${FEES.followUp.price}` },
+        { service: FEES.initial.label, fee: `$${FEES.initial.price} ${PLUS_EXTRAS}`, youPay: `$${FEES.initial.price} ${PLUS_EXTRAS}` },
+        { service: FEES.followUp.label, fee: `$${FEES.followUp.price} ${PLUS_EXTRAS}`, youPay: `$${FEES.followUp.price} ${PLUS_EXTRAS}` },
         { service: FEES.nailSurgery.label, fee: `$${FEES.nailSurgery.price}`, youPay: `$${FEES.nailSurgery.price}` },
         { service: "Custom orthotics, pair", fee: `$${FEES.orthotics.price}`, youPay: `$${FEES.orthotics.price}` },
         { service: "Travel outside the standard visiting area", fee: "Per kilometre", youPay: "Quoted before you book" },
